@@ -44,7 +44,7 @@ internal class ExcelDiffBuilderMergingTests
         ], "Tab2");
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[1].Cells[3, 3, 3, 4], DefaultCellStyles.ChangedCell);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -82,7 +82,7 @@ internal class ExcelDiffBuilderMergingTests
             ], "Merged");
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[6, 3, 6, 4], DefaultCellStyles.ChangedCell);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -125,7 +125,7 @@ internal class ExcelDiffBuilderMergingTests
             ]);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[6, 3, 6, 4], DefaultCellStyles.ChangedCell);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -152,7 +152,7 @@ internal class ExcelDiffBuilderMergingTests
         void act() => builder.Build();
 
         // Assert
-        await Assert.That(act).Throws<InvalidOperationException>();
+        await ((Action)act).Should().Throw<InvalidOperationException>();
     }
 
 }

@@ -36,7 +36,7 @@ internal class ExcelDiffBuilderValueChangedMarkerTests
             ]);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[3, 3, 4, 4], DefaultCellStyles.YellowValueChangedMarker);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -67,7 +67,7 @@ internal class ExcelDiffBuilderValueChangedMarkerTests
             ]);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[3, 3, 4, 4], DefaultCellStyles.YellowValueChangedMarker);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -102,7 +102,7 @@ internal class ExcelDiffBuilderValueChangedMarkerTests
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[3, 3, 3, 4], DefaultCellStyles.OrangeValueChangedMarker);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[4, 3, 4, 4], DefaultCellStyles.RedValueChangedMarker);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -137,7 +137,7 @@ internal class ExcelDiffBuilderValueChangedMarkerTests
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[3, 3, 3, 4], DefaultCellStyles.OrangeValueChangedMarker);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[4, 3, 4, 4], DefaultCellStyles.RedValueChangedMarker);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
 }

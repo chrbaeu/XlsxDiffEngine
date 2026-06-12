@@ -42,7 +42,7 @@ internal class ExcelDiffBuilderColumnOptionsTests
             ["A", "A", 1, 1],
             ["B", "B", 2, 2],
         ]);
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -71,7 +71,7 @@ internal class ExcelDiffBuilderColumnOptionsTests
             [3, 3],
         ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -95,10 +95,10 @@ internal class ExcelDiffBuilderColumnOptionsTests
 
         // Assert
         var worksheet = result.Workbook.Worksheets[0];
-        await Assert.That(worksheet.Column(1).Hidden).IsTrue();
-        await Assert.That(worksheet.Column(2).Hidden).IsFalse();
-        await Assert.That(worksheet.Column(3).Hidden).IsFalse();
-        await Assert.That(worksheet.Column(4).Hidden).IsFalse();
+        await worksheet.Column(1).Hidden.Should().BeTrue();
+        await worksheet.Column(2).Hidden.Should().BeFalse();
+        await worksheet.Column(3).Hidden.Should().BeFalse();
+        await worksheet.Column(4).Hidden.Should().BeFalse();
     }
 
     [Test]
@@ -121,10 +121,10 @@ internal class ExcelDiffBuilderColumnOptionsTests
 
         // Assert
         var worksheet = result.Workbook.Worksheets[0];
-        await Assert.That(worksheet.Column(1).Hidden).IsTrue();
-        await Assert.That(worksheet.Column(2).Hidden).IsTrue();
-        await Assert.That(worksheet.Column(3).Hidden).IsFalse();
-        await Assert.That(worksheet.Column(4).Hidden).IsFalse();
+        await worksheet.Column(1).Hidden.Should().BeTrue();
+        await worksheet.Column(2).Hidden.Should().BeTrue();
+        await worksheet.Column(3).Hidden.Should().BeFalse();
+        await worksheet.Column(4).Hidden.Should().BeFalse();
     }
 
     [Test]
@@ -148,8 +148,8 @@ internal class ExcelDiffBuilderColumnOptionsTests
 
         // Assert
         var worksheet = result.Workbook.Worksheets[0];
-        await Assert.That(worksheet.Column(1).Width).IsEqualTo(sizes[0]);
-        await Assert.That(worksheet.Column(2).Width).IsEqualTo(sizes[1]);
+        await worksheet.Column(1).Width.Should().BeEqualTo(sizes[0]);
+        await worksheet.Column(2).Width.Should().BeEqualTo(sizes[1]);
     }
 
     [Test]
@@ -174,7 +174,7 @@ internal class ExcelDiffBuilderColumnOptionsTests
 
         // Assert
         var worksheet = result.Workbook.Worksheets[0];
-        await Assert.That(worksheet.Column(columnIndex).Width).IsEqualTo(width);
+        await worksheet.Column(columnIndex).Width.Should().BeEqualTo(width);
     }
 
     [Test]
@@ -198,7 +198,7 @@ internal class ExcelDiffBuilderColumnOptionsTests
 
         // Assert
         var worksheet = result.Workbook.Worksheets[0];
-        await Assert.That(worksheet.Column(3).Width).IsEqualTo(width);
+        await worksheet.Column(3).Width.Should().BeEqualTo(width);
     }
 
     [Test]
@@ -224,7 +224,7 @@ internal class ExcelDiffBuilderColumnOptionsTests
 
         // Assert
         var worksheet = result.Workbook.Worksheets[0];
-        await Assert.That(worksheet.Column(3).Width).IsEqualTo(secondWidth);
+        await worksheet.Column(3).Width.Should().BeEqualTo(secondWidth);
     }
 
     [Test]
@@ -250,7 +250,7 @@ internal class ExcelDiffBuilderColumnOptionsTests
 
         // Assert
         var worksheet = result.Workbook.Worksheets[0];
-        await Assert.That(worksheet.Column(2).Width).IsEqualTo(secondWidth);
+        await worksheet.Column(2).Width.Should().BeEqualTo(secondWidth);
     }
 
     [Test]
@@ -286,6 +286,6 @@ internal class ExcelDiffBuilderColumnOptionsTests
             [null, "A", 1, 1, "A", null],
         ]);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[2, 5, 2, 6], DefaultCellStyles.ChangedCell);
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 }

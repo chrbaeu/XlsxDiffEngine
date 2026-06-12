@@ -33,7 +33,7 @@ internal class ExcelDiffBuilderSecondaryKeyColumnsTests
         ]);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[2, 1, 3, 2], DefaultCellStyles.ChangedRowKeyColumns);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[3, 5, 3, 6], DefaultCellStyles.ChangedCell);
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 }
 

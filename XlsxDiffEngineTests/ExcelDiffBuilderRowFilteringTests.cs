@@ -32,7 +32,7 @@ internal class ExcelDiffBuilderRowFilteringTests
             ["B", "B", 2, 4],
             ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -64,7 +64,7 @@ internal class ExcelDiffBuilderRowFilteringTests
             [null, "E", null, null],
             ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -97,7 +97,7 @@ internal class ExcelDiffBuilderRowFilteringTests
             [null, "E", null, null],
             ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -126,6 +126,6 @@ internal class ExcelDiffBuilderRowFilteringTests
             ]);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[2, 3, 2, 4], DefaultCellStyles.ChangedCell);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 }

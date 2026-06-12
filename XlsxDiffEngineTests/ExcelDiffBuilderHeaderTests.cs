@@ -35,7 +35,7 @@ internal class ExcelDiffBuilderHeaderTests
             ["C", "C", 3, 3],
             ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -68,7 +68,7 @@ internal class ExcelDiffBuilderHeaderTests
         expectedResult.Workbook.Worksheets[0].Cells[1, 1, 1, 4].Style.Font.Bold = false;
         expectedResult.Workbook.Worksheets[0].Cells[3, 1, 3, 4].Style.Font.Bold = true;
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[5, 3, 5, 4], DefaultCellStyles.ChangedCell);
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -104,6 +104,6 @@ internal class ExcelDiffBuilderHeaderTests
         expectedResult.Workbook.Worksheets[0].Cells[1, 1, 1, 4].Style.Font.Bold = false;
         expectedResult.Workbook.Worksheets[0].Cells[3, 1, 3, 4].Style.Font.Bold = true;
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[5, 3, 5, 4], DefaultCellStyles.ChangedCell);
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 }

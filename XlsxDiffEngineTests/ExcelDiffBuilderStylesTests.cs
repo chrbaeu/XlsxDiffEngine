@@ -58,7 +58,7 @@ internal class ExcelDiffBuilderStylesTests
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[5, 1, 5, 4], DefaultCellStyles.AddedRow);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[6, 1, 6, 4], DefaultCellStyles.RemovedRow);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -94,7 +94,7 @@ internal class ExcelDiffBuilderStylesTests
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[5, 1, 5, 4], myAddedRow);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[6, 1, 6, 4], myRemovedRow);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
     [Test]
@@ -129,7 +129,7 @@ internal class ExcelDiffBuilderStylesTests
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[2, 2, 5, 2], new CellStyle() { Italic = true });
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[2, 4, 5, 4], new CellStyle() { Italic = true });
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+        await result.ShouldBeIdenticalTo(expectedResult, true);
     }
 
 }

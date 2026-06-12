@@ -39,7 +39,7 @@ internal class ExcelDiffBuilderCopyOptionsTests
             ]);
         expectedResult.Workbook.Worksheets[0].Cells[2, 3, 4, 4].Style.Numberformat.Format = "0.00";
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -70,7 +70,7 @@ internal class ExcelDiffBuilderCopyOptionsTests
             ["C", "C", 3, 3],
             ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -110,7 +110,7 @@ internal class ExcelDiffBuilderCopyOptionsTests
             ]);
         ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[2, 1, 4, 4], cellStyle);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -149,6 +149,6 @@ internal class ExcelDiffBuilderCopyOptionsTests
             ["C", "C", 3, 3],
             ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 }

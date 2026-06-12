@@ -34,7 +34,7 @@ internal class ExcelDiffBuilderAdditionalColumnsTests
             [3, 3, "C", "C", 3, 3],
             ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -65,7 +65,7 @@ internal class ExcelDiffBuilderAdditionalColumnsTests
             [3, 3, "Table", "Table", "OldFile.xlsx", "NewFile.xlsx", "C", "C", 3, 3],
             ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -95,7 +95,7 @@ internal class ExcelDiffBuilderAdditionalColumnsTests
             ["ChangedDocumentName", "ChangedDocumentName", "C", "C", 3, 3],
             ]);
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 
     [Test]
@@ -126,6 +126,6 @@ internal class ExcelDiffBuilderAdditionalColumnsTests
             ["Test", "Test", "C", "C", 3, 3],
             ], "Test");
 
-        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult);
+        await result.ShouldBeIdenticalTo(expectedResult);
     }
 }

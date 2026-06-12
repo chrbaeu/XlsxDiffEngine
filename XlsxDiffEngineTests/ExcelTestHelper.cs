@@ -11,7 +11,7 @@ internal static class ExcelTestHelper
         return excelPackage;
     }
 
-    public static async Task AssertExcelPackagesIdentical(ExcelPackage excelPackageA, ExcelPackage excelPackageB, bool compareCellBackground = false)
+    public static async Task ShouldBeIdenticalTo(this ExcelPackage excelPackageA, ExcelPackage excelPackageB, bool compareCellBackground = false)
     {
         await AssertEqual(
             excelPackageA.Workbook.Worksheets.Count,

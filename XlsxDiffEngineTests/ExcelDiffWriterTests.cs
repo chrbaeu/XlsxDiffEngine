@@ -31,11 +31,11 @@ internal class ExcelDiffWriterTests
         _ = writer.WriteDiff(worksheet, 1, 3);
 
         // Assert
-        await Assert.That(worksheet.Column(1).Hidden).IsFalse();
-        await Assert.That(worksheet.Column(2).Hidden).IsFalse();
-        await Assert.That(worksheet.Column(3).Hidden).IsTrue();
-        await Assert.That(worksheet.Column(4).Hidden).IsFalse();
-        await Assert.That(worksheet.Column(5).Hidden).IsTrue();
-        await Assert.That(worksheet.Column(6).Hidden).IsFalse();
+        await worksheet.Column(1).Hidden.Should().BeFalse();
+        await worksheet.Column(2).Hidden.Should().BeFalse();
+        await worksheet.Column(3).Hidden.Should().BeTrue();
+        await worksheet.Column(4).Hidden.Should().BeFalse();
+        await worksheet.Column(5).Hidden.Should().BeTrue();
+        await worksheet.Column(6).Hidden.Should().BeFalse();
     }
 }
