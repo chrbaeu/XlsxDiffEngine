@@ -273,7 +273,7 @@ public enum DataKind
     All = Old | New,
 
     /// <summary>
-    /// The modification rule applies not to empty cells. Musst be combined with other flags.
+    /// The modification rule applies only to non-empty cells. Must be combined with other flags.
     /// </summary>
     NonEmpty = 4,
 
@@ -306,7 +306,7 @@ public record class ModificationRule(string RegexPattern, ModificationKind Modif
 /// <summary>
 /// Defines a marker for highlighting cells where values have changed, based on a minimum deviation threshold.
 /// </summary>
-/// <param name="MinDeviationInPercent">The minimum percentage deviation required for the marker.</param>
+/// <param name="MinDeviationInPercent">The minimum relative deviation required for the marker, expressed as a ratio (for example, 0.10 represents 10%).</param>
 /// <param name="MinDeviationAbsolute">The minimum absolute deviation required for the marker.</param>
-/// <param name="CellStyle">The style to apply to cells where the change meets or exceeds the thresholds.</param>
+/// <param name="CellStyle">The style to apply to cells where the change exceeds both thresholds.</param>
 public record class ValueChangedMarker(double MinDeviationInPercent, double MinDeviationAbsolute, CellStyle? CellStyle);

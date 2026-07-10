@@ -156,6 +156,32 @@ internal class XlsxDataProviderTests
     }
 
     [Test]
+    public async Task GetDataSources_MergeDocuments_IgnoresWorksheetNameCase()
+    {
+        // Arrange
+        using ExcelPackage excelPackage1 = ExcelTestHelper.ConvertToExcelPackage([
+            ["Title"],
+            ["A"],
+        ], "Report");
+        using ExcelPackage excelPackage2 = ExcelTestHelper.ConvertToExcelPackage([
+            ["Title"],
+            ["B"],
+        ], "report");
+        using XlsxDataProvider provider = new([
+            new XlsxFileInfo(excelPackage1.ToMemoryStream(), "Document1.xlsx"),
+            new XlsxFileInfo(excelPackage2.ToMemoryStream(), "Document2.xlsx")
+        ], new XlsxDataProviderConfig { MergeDocuments = true });
+
+        // Act
+        IReadOnlyList<IExcelDataSource> dataSources = provider.GetDataSources();
+
+        // Assert
+        await Assert.That(dataSources.Count).IsEqualTo(1);
+        await Assert.That(dataSources[0].DataRows).IsEqualTo(2);
+        await Assert.That(dataSources[0].GetColumn("Title").Cast<string>()).IsEquivalentTo(["A", "B"], CollectionOrdering.Matching);
+    }
+
+    [Test]
     public async Task GetDataSources_SingleWorksheetWithTwoNamedSections_ReturnsTwoDataSources()
     {
         using ExcelPackage excelPackage = ExcelTestHelper.ConvertToExcelPackage([

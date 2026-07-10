@@ -38,8 +38,8 @@ public class ExcelDiffXlsxFileConfigBuilder
     /// <summary>
     /// Sets the file path and optional callback for the "old" file in the comparison.
     /// </summary>
-    /// <param name="stream">The stream containing the new Excel file data.</param>
-    /// <param name="fileName">The name of the new Excel file.</param>
+    /// <param name="stream">The stream containing the old Excel file data.</param>
+    /// <param name="fileName">The name of the old Excel file.</param>
     /// <param name="callback">An optional callback to execute with the <see cref="ExcelPackage"/> for additional configuration.</param>
     /// <returns>The current builder instance, allowing for method chaining.</returns>
     public ExcelDiffXlsxFileConfigBuilder SetOldFile(Stream stream, string fileName, Action<ExcelPackage>? callback = null)

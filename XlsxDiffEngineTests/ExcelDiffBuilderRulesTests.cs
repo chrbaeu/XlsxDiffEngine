@@ -84,6 +84,35 @@ internal class ExcelDiffBuilderRulesTests
     }
 
     [Test]
+    public async Task Diff_WithCaseInsensitiveTextCompare_DoesNotMarkCaseOnlyChanges()
+    {
+        // Arrange
+        object?[][] oldFile = [["Status"], ["open"]];
+        object?[][] newFile = [["Status"], ["OPEN"]];
+        using ExcelPackage oldExcelPackage = ExcelTestHelper.ConvertToExcelPackage(oldFile);
+        using ExcelPackage newExcelPackage = ExcelTestHelper.ConvertToExcelPackage(newFile);
+        using var oldFileStream = oldExcelPackage.ToMemoryStream();
+        using var newFileStream = newExcelPackage.ToMemoryStream();
+
+        // Act
+        using ExcelPackage result = new ExcelDiffBuilder()
+            .AddFiles(x => x
+                .SetOldFile(oldFileStream, "OldFile.xlsx")
+                .SetNewFile(newFileStream, "NewFile.xlsx")
+                )
+            .SetColumnsToTextCompareOnly("Status")
+            .Build();
+
+        // Assert
+        using ExcelPackage expectedResult = ExcelTestHelper.ConvertToExcelPackage([
+            ["Status", "Status"],
+            ["open", "OPEN"],
+        ]);
+
+        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+    }
+
+    [Test]
     public async Task Diff_WithMultiplyRule()
     {
         // Arrange

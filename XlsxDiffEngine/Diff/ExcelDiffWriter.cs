@@ -142,7 +142,7 @@ public sealed class ExcelDiffWriter
         if (config.ColumnsToTextCompareOnly.Contains(columnName, headerComparer))
         {
             if ((oldDstCell is null && !dataComparer.Equals(oldValue?.ToString() ?? "", newValue?.ToString() ?? ""))
-                || (oldDstCell is not null && oldDstCell.Text != newDstCell.Text))
+                || (oldDstCell is not null && !dataComparer.Equals(oldDstCell.Text, newDstCell.Text)))
             {
                 cellStyle = config.ChangedCellStyle;
             }

@@ -260,7 +260,7 @@ public partial class ExcelScriptExecutor
 
         var tempFontColor = cell1.Style.Font.Color;
         TransferColor(cell1.Style.Font.Color, cell2.Style.Font.Color);
-        TransferColor(cell1.Style.Font.Color, tempFontColor);
+        TransferColor(cell2.Style.Font.Color, tempFontColor);
     }
 
     private static void TransferColor(ExcelColor dstExcelColor, ExcelColor srcExcelColor)

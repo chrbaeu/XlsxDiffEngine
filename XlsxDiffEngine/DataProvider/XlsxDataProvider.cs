@@ -3,7 +3,7 @@
 namespace XlsxDiffEngine;
 
 /// <summary>
-/// Provides an unified interface to read data from one or multiple Excel (.xlsx) files, supporting 
+/// Provides a unified interface to read data from one or multiple Excel (.xlsx) files, supporting 
 /// advanced options like merging worksheets or documents and applying custom configurations.
 /// </summary>
 public sealed class XlsxDataProvider : IDisposable
@@ -55,7 +55,7 @@ public sealed class XlsxDataProvider : IDisposable
     }
 
     /// <summary>
-    /// Retrieves a list of data sources representing virtual worksheets that are build based on the files and configurations.
+    /// Retrieves a list of data sources representing virtual worksheets that are built based on the files and configurations.
     /// </summary>
     /// <returns>A read-only list of <see cref="IExcelDataSource"/> instances.</returns>
     public IReadOnlyList<IExcelDataSource> GetDataSources()
@@ -67,7 +67,7 @@ public sealed class XlsxDataProvider : IDisposable
         }
         if (config.MergeDocuments)
         {
-            dataSources = dataSources.GroupBy(x => x.Name)
+            dataSources = dataSources.GroupBy(x => x.Name, excelDataSourceConfig.StringComparer)
                 .Select(x => new MergedExcelDataSource(x.Key, [.. x], excelDataSourceConfig with { RowNumberColumnName = null }))
                 .ToList<IExcelDataSource>();
             if (!config.MergeWorksheets) { return dataSources; }

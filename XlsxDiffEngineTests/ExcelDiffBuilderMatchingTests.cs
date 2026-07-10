@@ -173,6 +173,41 @@ internal class ExcelDiffBuilderMatchingTests
     }
 
     [Test]
+    public async Task Diff_WithMultipleSortColumns_SortsByEachColumn()
+    {
+        // Arrange
+        object?[][] content = [
+            ["Category", "Name"],
+            ["B", "Z"],
+            ["A", "Z"],
+            ["A", "A"],
+        ];
+        using ExcelPackage oldExcelPackage = ExcelTestHelper.ConvertToExcelPackage(content);
+        using ExcelPackage newExcelPackage = ExcelTestHelper.ConvertToExcelPackage(content);
+        using var oldFileStream = oldExcelPackage.ToMemoryStream();
+        using var newFileStream = newExcelPackage.ToMemoryStream();
+
+        // Act
+        using ExcelPackage result = excelDiffBuilder
+            .AddFiles(x => x
+                .SetOldFile(oldFileStream, "OldFile.xlsx")
+                .SetNewFile(newFileStream, "NewFile.xlsx")
+                )
+            .SetColumnsToSortBy("Category", "Name")
+            .Build();
+
+        // Assert
+        using ExcelPackage expectedResult = ExcelTestHelper.ConvertToExcelPackage([
+            ["Category", "Category", "Name", "Name"],
+            ["A", "A", "A", "A"],
+            ["A", "A", "Z", "Z"],
+            ["B", "B", "Z", "Z"],
+        ]);
+
+        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+    }
+
+    [Test]
     public async Task Diff_WithOldValueFallback()
     {
         // Arrange

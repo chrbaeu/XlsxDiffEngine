@@ -1,5 +1,6 @@
 ﻿using CliFx;
 using Microsoft.Extensions.DependencyInjection;
+using OfficeOpenXml;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using XlsxDiffTool.Common;
@@ -20,6 +21,7 @@ internal static class Program
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static int RunApp(string[] args)
     {
+        ExcelPackage.License.SetNonCommercialPersonal("Christian Baeumlisberger");
         if (args.Length > 0)
         {
             ConsoleHelper.InitConsole();

@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Localization;
-using OfficeOpenXml;
 using Serilog;
 using System.Globalization;
 using System.Windows;
@@ -40,7 +39,6 @@ public partial class App : Application
         await appHost.StartAsync();
 
         // Static configurations
-        ExcelPackage.License.SetNonCommercialPersonal("Christian Baeumlisberger");
         ViewConverter.ViewFactory = appHost.Services.GetRequiredService<ViewFactory>();
         TranslateExtension.Localizer = appHost.Services.GetRequiredService<IStringLocalizer<Resources.Resources>>();
 
