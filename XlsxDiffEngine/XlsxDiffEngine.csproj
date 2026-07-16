@@ -9,7 +9,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Version>0.12.0</Version>
     <Title>XlsxDiffEngine</Title>
-    <Description>A simple library to generate excel documents representing the diff of excel documents based on EPPlus.</Description>
+    <Description>A simple library to generate Excel documents representing the diff of Excel documents based on EPPlus.</Description>
     <PackageId>Chriffizient.XlsxDiffEngine</PackageId>
     <PackageTags>Excel Diff XLSX Compare EPPlus Spreadsheet Comparison</PackageTags>
     <PackageIcon>Icon.png</PackageIcon>
@@ -26,8 +26,8 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <PackageReadmeFile>Readme.md</PackageReadmeFile>
-    <PolySharpExcludeGeneratedTypes>System.Runtime.CompilerServices.ModuleInitializerAttribute</PolySharpExcludeGeneratedTypes>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PolyArgumentExceptions>true</PolyArgumentExceptions>
   </PropertyGroup>
 
   <ItemGroup>
@@ -37,7 +37,7 @@
   <ItemGroup>
     <PackageReference Include="System.Security.Cryptography.Xml" Version="[9.0.15, )" />
     <PackageReference Include="EPPlus" Version="[8.0.8, )" />
-    <PackageReference Include="PolySharp" Version="1.16.0">
+    <PackageReference Include="Polyfill" Version="11.0.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -48,7 +48,7 @@
       <Pack>true</Pack>
       <PackagePath>\</PackagePath>
     </None>
-    <None Include="..\Readme.md">
+    <None Include="..\README.md">
       <Pack>true</Pack>
       <PackagePath>\</PackagePath>
     </None>
