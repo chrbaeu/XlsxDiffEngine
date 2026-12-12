@@ -277,7 +277,10 @@
     <value>Target:</value>
   </data>
   <data name="OptionsModRulePattern" xml:space="preserve">
-    <value>Pattern:</value>
+    <value>Regex:</value>
+  </data>
+  <data name="OptionsModRulePatternTooltip" xml:space="preserve">
+    <value>Regular expression for matching column names.</value>
   </data>
   <data name="OptionsModRuleValue" xml:space="preserve">
     <value>Value:</value>
@@ -340,13 +343,13 @@
     <value>Plugins</value>
   </data>
   <data name="OptionsModRuleTargetOldNonEmpty" xml:space="preserve">
-    <value>Old (non empty)</value>
+    <value>Old (non-empty)</value>
   </data>
   <data name="OptionsModRuleTargetNewNonEmpty" xml:space="preserve">
-    <value>New (non empty)</value>
+    <value>New (non-empty)</value>
   </data>
   <data name="OptionsModRuleTargetAllNonEmpty" xml:space="preserve">
-    <value>All (non empty)</value>
+    <value>All (non-empty)</value>
   </data>
   <data name="OptionsSettingsAlwaysSetPrimaryKeyColumnValues" xml:space="preserve">
     <value>Always set key column values</value>

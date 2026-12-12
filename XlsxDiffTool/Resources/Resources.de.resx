@@ -124,19 +124,19 @@
     <value>Standard</value>
   </data>
   <data name="ColumnModeGroupKey" xml:space="preserve">
-    <value>Gruppen Key</value>
+    <value>Gruppenschlüssel</value>
   </data>
   <data name="ColumnModeIgnore" xml:space="preserve">
     <value>Ignorieren</value>
   </data>
   <data name="ColumnModeKey" xml:space="preserve">
-    <value>Key</value>
+    <value>Schlüssel</value>
   </data>
   <data name="ColumnModeOmit" xml:space="preserve">
     <value>Weglassen</value>
   </data>
   <data name="ColumnModeSecondaryKey" xml:space="preserve">
-    <value>Fallback Key</value>
+    <value>Ersatzschlüssel</value>
   </data>
   <data name="ColumnModeTextCompare" xml:space="preserve">
     <value>Nur Text vergleichen</value>
@@ -148,13 +148,13 @@
     <value>Zeilennummer</value>
   </data>
   <data name="ConfigExportFailedMsg" xml:space="preserve">
-    <value>Config Datei '{0}' konnte nicht gespeichert werden!</value>
+    <value>Die Konfigurationsdatei '{0}' konnte nicht gespeichert werden!</value>
   </data>
   <data name="ConfigImportFailedMsg" xml:space="preserve">
-    <value>Config Datei '{0}' konnte nicht geladen werden!</value>
+    <value>Die Konfigurationsdatei '{0}' konnte nicht geladen werden!</value>
   </data>
   <data name="ConfigLoad" xml:space="preserve">
-    <value>Config laden</value>
+    <value>Konfiguration laden</value>
   </data>
   <data name="ConfigReset" xml:space="preserve">
     <value>Zurücksetzen</value>
@@ -163,7 +163,7 @@
     <value>Zeile</value>
   </data>
   <data name="ConfigSave" xml:space="preserve">
-    <value>Config speichern</value>
+    <value>Konfiguration speichern</value>
   </data>
   <data name="DiffSave" xml:space="preserve">
     <value>Vergleich speichern</value>
@@ -202,13 +202,13 @@
     <value>Spalte:</value>
   </data>
   <data name="FileStartColumnTooltip" xml:space="preserve">
-    <value>Spalte in der die Daten starten</value>
+    <value>Spalte, in der die Daten beginnen</value>
   </data>
   <data name="FileStartRow" xml:space="preserve">
     <value>Zeile:</value>
   </data>
   <data name="FileStartRowTooltip" xml:space="preserve">
-    <value>Zeile in der die Daten starten</value>
+    <value>Zeile, in der die Daten beginnen</value>
   </data>
   <data name="MsgBoxTitleError" xml:space="preserve">
     <value>Fehler</value>
@@ -250,7 +250,7 @@
     <value>Format kopieren</value>
   </data>
   <data name="OptionsColumnsCopyStyles" xml:space="preserve">
-    <value>Style kopieren</value>
+    <value>Stil kopieren</value>
   </data>
   <data name="OptionsColumnsHideOld" xml:space="preserve">
     <value>Alten Wert ausblenden</value>
@@ -277,7 +277,10 @@
     <value>Ziel:</value>
   </data>
   <data name="OptionsModRulePattern" xml:space="preserve">
-    <value>Pattern:</value>
+    <value>Regex:</value>
+  </data>
+  <data name="OptionsModRulePatternTooltip" xml:space="preserve">
+    <value>Regulärer Ausdruck zur Auswahl der Spaltennamen.</value>
   </data>
   <data name="OptionsModRuleValue" xml:space="preserve">
     <value>Wert:</value>
@@ -301,13 +304,13 @@
     <value>Format</value>
   </data>
   <data name="OptionsMergingHeader" xml:space="preserve">
-    <value>Merging</value>
+    <value>Zusammenführen</value>
   </data>
   <data name="OptionsMergingWorksheets" xml:space="preserve">
-    <value>Merge Arbeitsblätter</value>
+    <value>Arbeitsblätter zusammenführen</value>
   </data>
   <data name="OptionsMergingDocuments" xml:space="preserve">
-    <value>Merge Dokumente</value>
+    <value>Dokumente zusammenführen</value>
   </data>
   <data name="OptionsSpecificWorksheet" xml:space="preserve">
     <value>Spezifisches Arbeitsblatt</value>
@@ -349,7 +352,7 @@
     <value>Alle (nicht leer)</value>
   </data>
   <data name="OptionsSettingsAlwaysSetPrimaryKeyColumnValues" xml:space="preserve">
-    <value>Key Spaltenwerte immer setzen</value>
+    <value>Werte der Schlüsselspalten immer setzen</value>
   </data>
   <data name="OptionsSettingsSkipUnchangedRows" xml:space="preserve">
     <value>Unveränderte Zeilen entfernen</value>
@@ -370,7 +373,7 @@
     <value>Skript</value>
   </data>
   <data name="OptionsSettingsIgnoreColumnsNotInBoth" xml:space="preserve">
-    <value>Ignoriere Spalten die nicht in beiden Dateien vorkommen</value>
+    <value>Spalten ignorieren, die nicht in beiden Dateien vorkommen</value>
   </data>
   <data name="ColumnModeNumberCompare" xml:space="preserve">
     <value>Als Zahlen vergleichen</value>

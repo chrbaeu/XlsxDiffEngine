@@ -40,7 +40,7 @@ internal class ExcelDiffBuilderValueChangedMarkerTests
     }
 
     [Test]
-    public async Task Diff_WithSingleProzentualMarker()
+    public async Task Diff_WithSinglePercentageMarker()
     {
         // Arrange
         using ExcelPackage oldExcelPackage = ExcelTestHelper.ConvertToExcelPackage(oldFileContent);
@@ -106,7 +106,7 @@ internal class ExcelDiffBuilderValueChangedMarkerTests
     }
 
     [Test]
-    public async Task Diff_WithMultipleProzentualMarkers()
+    public async Task Diff_WithMultiplePercentageMarkers()
     {
         // Arrange
         using ExcelPackage oldExcelPackage = ExcelTestHelper.ConvertToExcelPackage(oldFileContent);

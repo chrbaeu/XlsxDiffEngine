@@ -46,14 +46,14 @@ internal sealed partial class MergeCommand : ICommand
             throw new InvalidOperationException("The first row must be greater than zero.");
         }
 
-        List<string> files = GetSourceFiles();
+        string outputPath = Path.GetFullPath(GetOutputPath());
+        List<string> files = GetSourceFiles(outputPath);
         if (files.Count == 0)
         {
             throw new FileNotFoundException("No source .xlsx files were found.");
         }
 
-        string outputPath = GetOutputPath();
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outputPath)) ?? ".");
+        Directory.CreateDirectory(Path.GetDirectoryName(outputPath) ?? ".");
 
         using XlsxDataProvider xlsxDataProvider = new(files.Select(CreateXlsxFileInfo).ToList(), new XlsxDataProviderConfig()
         {
@@ -70,7 +70,7 @@ internal sealed partial class MergeCommand : ICommand
         return default;
     }
 
-    private List<string> GetSourceFiles()
+    private List<string> GetSourceFiles(string outputPath)
     {
         List<string> files = [];
         foreach (string sourcePath in SourcePaths)
@@ -94,6 +94,8 @@ internal sealed partial class MergeCommand : ICommand
         }
 
         return files
+            .Select(Path.GetFullPath)
+            .Where(x => !string.Equals(x, outputPath, StringComparison.OrdinalIgnoreCase))
             .Where(x => !Path.GetFileName(x).StartsWith("~$", StringComparison.Ordinal))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Order(StringComparer.OrdinalIgnoreCase)

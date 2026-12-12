@@ -1,4 +1,5 @@
 ﻿using CliFx;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using OfficeOpenXml;
 using System.Diagnostics;
@@ -30,6 +31,9 @@ internal static class Program
                 .UseTypeInstantiator(commands =>
                 {
                     ServiceCollection services = new();
+                    services.AddSingleton<IConfiguration>(new ConfigurationBuilder()
+                        .AddJsonFile("appsettings.json", optional: true)
+                        .Build());
                     services.AddAllServices();
                     foreach (var command in commands)
                     {

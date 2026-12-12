@@ -1,6 +1,6 @@
 ﻿namespace XlsxDiffEngine;
 
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NET48_OR_GREATER
 
 internal static class StringExtensions
 {

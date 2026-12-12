@@ -47,7 +47,10 @@ internal sealed partial class DiffCommand(
             {
                 throw new FileNotFoundException($"The file {ConfigPath} was not found.");
             }
-            await diffConfigService.Import(ConfigPath);
+            if (!await diffConfigService.Import(ConfigPath))
+            {
+                throw new InvalidDataException($"Failed to import configuration from '{ConfigPath}'.");
+            }
         }
         diffConfigModel.OldFileConfig.FilePath = OldPath;
         diffConfigModel.NewFileConfig.FilePath = NewPath;
@@ -56,21 +59,11 @@ internal sealed partial class DiffCommand(
             diffConfigModel.OutputFileConfig.FilePath = DiffPath;
             diffConfigModel.OutputFileConfig.IsFolderConfig = !string.Equals(Path.GetExtension(DiffPath), ".xlsx", StringComparison.OrdinalIgnoreCase);
         }
-        try
+        if (!excelDiffService.SaveDiff())
         {
-            if (excelDiffService.SaveDiff())
-            {
-                console.Output.WriteLine("Diff file successfully saved.");
-                return;
-            }
-            console.Output.WriteLine($"Saving diff file failed!");
+            throw new InvalidOperationException("Saving diff file failed.");
         }
-        catch (Exception e)
-        {
-            console.Error.WriteLine($"Error saving diff: {e.Message}");
-            return;
-        }
-
+        console.Output.WriteLine("Diff file successfully saved.");
     }
 
 }
