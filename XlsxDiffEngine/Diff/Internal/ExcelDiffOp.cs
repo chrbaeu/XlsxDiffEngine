@@ -109,7 +109,7 @@ internal sealed class ExcelDiffOp
     private List<DataKey> GetDataKeys(IExcelDataSource dataSource)
     {
         List<DataKey> dataKeys = [];
-        HashSet<string> primaryKeySet = [];
+        HashSet<string> primaryKeySet = new(dataComparer);
         for (int row = 1; row <= dataSource.DataRows; row++)
         {
             if (config.SkipRowRule is not null && config.SkipRowRule(dataSource, row)) { continue; }

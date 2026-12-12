@@ -174,10 +174,10 @@ public sealed partial class ExcelDiffService(
             path = optionsModel.OutputFileConfig.FilePath;
             fileName = $"{oldXlsxFileInfo.DocumentName}_vs_{newXlsxFileInfo.DocumentName}";
         }
-        else if (optionsModel.OutputFileConfig.IsValidPath() && Path.GetFileNameWithoutExtension(optionsModel.OldFileConfig.FilePath).Length > 0)
+        else if (optionsModel.OutputFileConfig.IsValidPath() && Path.GetFileNameWithoutExtension(optionsModel.OutputFileConfig.FilePath).Length > 0)
         {
             path = Path.GetDirectoryName(optionsModel.OutputFileConfig.FilePath) ?? "";
-            fileName = Path.GetFileNameWithoutExtension(optionsModel.OldFileConfig.FilePath) + numberPostfix;
+            fileName = Path.GetFileNameWithoutExtension(optionsModel.OutputFileConfig.FilePath) + numberPostfix;
         }
         if (optionsModel.OutputFileConfig.AddDateTime)
         {

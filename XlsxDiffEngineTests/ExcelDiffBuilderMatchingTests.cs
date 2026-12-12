@@ -422,4 +422,37 @@ internal class ExcelDiffBuilderMatchingTests
             ]);
         await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
     }
+
+    [Test]
+    public async Task Diff_WithCaseInsensitiveDuplicateKeys_MatchesRowsByOccurrence()
+    {
+        object[][] oldFile = [
+            ["ID", "Value"],
+            ["a", 1],
+            ["A", 2],
+        ];
+        object[][] newFile = [
+            ["ID", "Value"],
+            ["A", 1],
+            ["a", 2],
+        ];
+        using var oldExcelPackage = ExcelTestHelper.ConvertToExcelPackage(oldFile);
+        using var newExcelPackage = ExcelTestHelper.ConvertToExcelPackage(newFile);
+        using var oldFileStream = oldExcelPackage.ToMemoryStream();
+        using var newFileStream = newExcelPackage.ToMemoryStream();
+
+        using ExcelPackage result = new ExcelDiffBuilder()
+            .AddFiles(x => x
+                .SetOldFile(oldFileStream, "OldFile.xlsx")
+                .SetNewFile(newFileStream, "NewFile.xlsx"))
+            .SetKeyColumns("ID")
+            .Build();
+
+        using var expectedResult = ExcelTestHelper.ConvertToExcelPackage([
+            ["ID", "ID", "Value", "Value"],
+            ["a", "A", 1, 1],
+            ["A", "a", 2, 2],
+        ]);
+        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+    }
 }
