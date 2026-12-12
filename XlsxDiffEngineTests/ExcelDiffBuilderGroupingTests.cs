@@ -221,4 +221,43 @@ internal class ExcelDiffBuilderGroupingTests
         await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
     }
 
+    [Test]
+    public async Task Diff_WithChangedGroup_WritesMatchedRowOnceInNewGroup()
+    {
+        // Arrange
+        using var oldExcelPackage = ExcelTestHelper.ConvertToExcelPackage([
+            ["ID", "Group"],
+            ["1", "A"],
+            ["2", "B"],
+            ["3", "A"],
+        ]);
+        using var newExcelPackage = ExcelTestHelper.ConvertToExcelPackage([
+            ["ID", "Group"],
+            ["1", "B"],
+            ["2", "B"],
+            ["3", "A"],
+        ]);
+        using var oldFileStream = oldExcelPackage.ToMemoryStream();
+        using var newFileStream = newExcelPackage.ToMemoryStream();
+
+        // Act
+        using var result = excelDiffBuilder
+            .AddFiles(x => x
+                .SetOldFile(oldFileStream, "OldFile.xlsx")
+                .SetNewFile(newFileStream, "NewFile.xlsx"))
+            .SetKeyColumns("ID")
+            .SetGroupKeyColumns("Group")
+            .Build();
+
+        // Assert
+        using var expectedResult = ExcelTestHelper.ConvertToExcelPackage([
+            ["ID", "ID", "Group", "Group"],
+            ["1", "1", "A", "B"],
+            ["2", "2", "B", "B"],
+            ["3", "3", "A", "A"],
+        ]);
+        ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[2, 1, 2, 2], DefaultCellStyles.ChangedRowKeyColumns);
+        ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[2, 3, 2, 4], DefaultCellStyles.ChangedCell);
+        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+    }
 }

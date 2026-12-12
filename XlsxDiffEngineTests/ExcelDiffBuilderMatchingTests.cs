@@ -455,4 +455,44 @@ internal class ExcelDiffBuilderMatchingTests
         ]);
         await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
     }
+    [Test]
+    public async Task Diff_WithCompositeKeysContainingSeparators_DoesNotMatchDifferentValues()
+    {
+        // Arrange
+        using var oldExcelPackage = ExcelTestHelper.ConvertToExcelPackage([
+            ["A", "B"],
+            ["x@B:y", "z"],
+            ["", "1:a"],
+            ["same", "key"],
+        ]);
+        using var newExcelPackage = ExcelTestHelper.ConvertToExcelPackage([
+            ["A", "B"],
+            ["x", "y@B:z"],
+            ["1:", "a"],
+            ["same", "key"],
+        ]);
+        using var oldFileStream = oldExcelPackage.ToMemoryStream();
+        using var newFileStream = newExcelPackage.ToMemoryStream();
+
+        // Act
+        using var result = excelDiffBuilder
+            .AddFiles(x => x
+                .SetOldFile(oldFileStream, "OldFile.xlsx")
+                .SetNewFile(newFileStream, "NewFile.xlsx"))
+            .SetKeyColumns("A", "B")
+            .Build();
+
+        // Assert
+        using var expectedResult = ExcelTestHelper.ConvertToExcelPackage([
+            ["A", "A", "B", "B"],
+            [null, "x", null, "y@B:z"],
+            [null, "1:", null, "a"],
+            ["same", "same", "key", "key"],
+            ["x@B:y", null, "z", null],
+            ["", null, "1:a", null],
+        ]);
+        ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[2, 1, 3, 4], DefaultCellStyles.AddedRow);
+        ExcelHelper.SetCellStyle(expectedResult.Workbook.Worksheets[0].Cells[5, 1, 6, 4], DefaultCellStyles.RemovedRow);
+        await ExcelTestHelper.AssertExcelPackagesIdentical(result, expectedResult, true);
+    }
 }

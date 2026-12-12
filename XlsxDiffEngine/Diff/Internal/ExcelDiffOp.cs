@@ -66,8 +66,9 @@ internal sealed class ExcelDiffOp
             {
                 diff.Add((oldRow.RowNumber, newRow.RowNumber, group));
             }
-            else if (oldSecondaryKeyDict is not null && !usedDataKeys.Contains(dataKey.PrimaryKey)
-                && oldSecondaryKeyDict.TryGetValue(newRow.SecondaryKey, out oldRow))
+            else if (oldSecondaryKeyDict is not null
+                && oldSecondaryKeyDict.TryGetValue(newRow.SecondaryKey, out oldRow)
+                && !usedDataKeys.Contains(oldRow.PrimaryKey))
             {
                 diff.Add((oldRow.RowNumber, newRow.RowNumber, group));
                 _ = usedDataKeys.Add(oldRow.PrimaryKey);
@@ -101,7 +102,8 @@ internal sealed class ExcelDiffOp
                 }
 
                 return items;
-            })];
+            })
+            .DistinctBy(x => x.PrimaryKey, dataComparer)];
 
         return combinedKeyList;
     }
@@ -138,11 +140,11 @@ internal sealed class ExcelDiffOp
         _ = stringBuilder.Clear();
         foreach (string columnName in keyColumnNames)
         {
+            string value = dataSource.GetCellText(columnName, row);
             _ = stringBuilder
-                .Append('@')
-                .Append(columnName)
+                .Append(value.Length)
                 .Append(':')
-                .Append(dataSource.GetCellText(columnName, row));
+                .Append(value);
         }
         return stringBuilder.ToString();
     }
